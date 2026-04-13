@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotspot Romi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(180deg, #00c6ff, #0072ff);
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* ANIMASI GELOMBANG AIR */
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            top: 80%;
+            left: -50%;
+            border-radius: 40%;
+            animation: wave 8s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            top: 85%;
+            animation-duration: 10s;
+            opacity: 0.5;
+        }
+
+        .wave:nth-child(3) {
+            top: 90%;
+            animation-duration: 12s;
+            opacity: 0.3;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(50%) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .sub {
+            font-size: 13px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #00e5ff;
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #00bcd4;
+        }
+
+        .info {
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .bt {
+            margin-top: 15px;
+            font-size: 11px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- BACKGROUND AIR -->
+<div class="wave"></div>
+<div class="wave"></div>
+<div class="wave"></div>
+
+$(if chap-id)
+<form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+    <input type="hidden" name="username" />
+    <input type="hidden" name="password" />
+    <input type="hidden" name="dst" value="$(link-orig)" />
+    <input type="hidden" name="popup" value="true" />
+</form>
+
+<script src="/md5.js"></script>
+<script>
+    function doLogin() {
+        document.sendin.username.value = document.login.username.value;
+        document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+        document.sendin.submit();
+        return false;
+    }
+</script>
+$(endif)
+
+<div class="container">
+    <div class="box">
+
+        <!-- JUDUL -->
+        <h1>Selamat Datang di<br>Hotspot Romi</h1>
+        <div class="sub">Nikmati koneksi internet cepat & stabil</div>
+
+        <!-- FORM ASLI (TIDAK DIUBAH) -->
+        <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+            <input type="hidden" name="dst" value="$(link-orig)" />
+            <input type="hidden" name="popup" value="true" />
+
+            <p class="info $(if error)alert$(endif)">
+                $(if error == "")Silakan login untuk menggunakan hotspot $(if trial == 'yes')<br />
+                <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">Coba gratis</a>$(endif)
+                $(endif)
+
+                $(if error)$(error)$(endif)
+            </p>
+
+            <input name="username" type="text" value="$(username)" placeholder="Username" />
+            <input name="password" type="password" placeholder="Password" />
+
+            <input type="submit" value="Connect" />
+        </form>
+
+        <p class="bt">Powered by MikroTik RouterOS</p>
+
+    </div>
+</div>
+
+</body>
+</html>
